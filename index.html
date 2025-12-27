@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Habit Tracker Web Application</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e6f2ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 420px;
+            margin: 50px auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 12px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333333;
+        }
+
+        p {
+            text-align: center;
+            color: #666666;
+            font-size: 14px;
+        }
+
+        input[type="text"] {
+            width: 75%;
+            padding: 10px;
+            margin-top: 15px;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 10px;
+            margin-top: 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 25px;
+        }
+
+        li {
+            background-color: #f9f9f9;
+            padding: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 4px;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .delete-btn {
+            background-color: #e74c3c;
+            padding: 5px 8px;
+            border-radius: 4px;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background-color: #c0392b;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #888888;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Habit Tracker</h2>
+        <p>Track your daily habits and stay consistent</p>
+
+        <input type="text" id="habitInput" placeholder="Enter a habit">
+        <button onclick="addHabit()">Add Habit</button>
+
+        <ul id="habitList">
+        </ul>
+    </div>
+
+    <footer>
+        Habit Tracker Web Application
+    </footer>
+
+    <script>
+        function addHabit() {
+            var habitInput = document.getElementById("habitInput");
+            var habitText = habitInput.value;
+
+            if (habitText === "") {
+                alert("Please enter a habit");
+                return;
+            }
+
+            var li = document.createElement("li");
+
+            var span = document.createElement("span");
+            span.textContent = habitText;
+
+            span.onclick = function () {
+                span.classList.toggle("completed");
+            };
+
+            var deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+            deleteButton.className = "delete-btn";
+
+            deleteButton.onclick = function () {
+                li.remove();
+            };
+
+            li.appendChild(span);
+            li.appendChild(deleteButton);
+
+            document.getElementById("habitList").appendChild(li);
+
+            habitInput.value = "";
+        }
+    </script>
+
+</body>
+</html>
